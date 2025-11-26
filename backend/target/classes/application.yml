@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: bookstore-backend
+  
+  datasource:
+    url: jdbc:sqlite:bookstore.db
+    driver-class-name: org.sqlite.JDBC
+    
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.sqlite.hibernate.dialect.SQLiteDialect
+        format_sql: true
+    defer-datasource-initialization: true
+    
+  sql:
+    init:
+      mode: never
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+jwt:
+  secret: bookstore-secret-key-change-in-production-2024
+  expiration: 86400000  # 24小时（毫秒）
+
+logging:
+  level:
+    com.bookstore: DEBUG
+    org.springframework.security: DEBUG
